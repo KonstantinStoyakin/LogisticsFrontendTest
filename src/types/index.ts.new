@@ -1,0 +1,10 @@
+// Добавляем в конец файла обновленный тип
+export interface PriceReference {
+  id: string
+  name: string
+  type: 'fuel' | 'toll' | 'other'
+  priceValue: number  // Было value
+  unit: string
+  description?: string
+  updatedAt: string
+}

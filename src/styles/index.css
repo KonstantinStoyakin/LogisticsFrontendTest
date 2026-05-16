@@ -1,0 +1,385 @@
+/* src/styles/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 m-0 p-0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+
+  /* Улучшение доступности для фокуса */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Стили для touch устройств */
+  @media (hover: none) {
+    .hover\:bg-gray-100:hover {
+      background-color: transparent;
+    }
+  }
+
+  /* Стили для скроллбара */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer components {
+  /* Кнопки для мобильных устройств */
+  .btn-touch {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  /* Карточки */
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-5;
+  }
+
+  /* Индикаторы статуса */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-badge-success {
+    @apply bg-green-50 text-green-700;
+  }
+
+  .status-badge-warning {
+    @apply bg-yellow-50 text-yellow-700;
+  }
+
+  .status-badge-error {
+    @apply bg-red-50 text-red-700;
+  }
+
+  .status-badge-info {
+    @apply bg-blue-50 text-blue-700;
+  }
+
+  /* Зоны загрузки LIFO */
+  .zone-far {
+    @apply bg-purple-50 border-2 border-purple-200;
+  }
+
+  .zone-mid {
+    @apply bg-blue-50 border-2 border-blue-200;
+  }
+
+  .zone-near {
+    @apply bg-green-50 border-2 border-green-200;
+  }
+
+  /* Прогресс бар */
+  .progress-bar {
+    @apply w-full bg-gray-100 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply bg-primary h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  /* Офлайн индикатор */
+  .offline-indicator {
+    @apply fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 
+           bg-yellow-50 border border-yellow-200 text-yellow-800 
+           px-4 py-3 rounded-xl shadow-lg z-50;
+  }
+
+  /* Анимированный скелетон */
+  .skeleton {
+    @apply bg-gray-200 rounded-lg animate-pulse;
+  }
+
+  /* Градиентные кнопки */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-primary-dark text-white font-medium py-2.5 px-4 rounded-xl 
+           hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-gray-200 text-gray-700 font-medium py-2.5 px-4 rounded-xl 
+           hover:bg-gray-50 hover:border-gray-300 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-gray-200;
+  }
+
+  /* Инпуты */
+  .input-primary {
+    @apply w-full px-4 py-2.5 border border-gray-200 rounded-xl 
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /* Badge для уведомлений */
+  .notification-badge {
+    @apply absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 
+           flex items-center justify-center font-bold;
+  }
+}
+
+@layer utilities {
+  /* Безопасные отступы для мобильных устройств с вырезом */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Анимации */
+  @keyframes pulse-skeleton {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse-skeleton {
+    animation: pulse-skeleton 1.5s ease-in-out infinite;
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.3s ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-in;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 2s linear infinite;
+  }
+
+  @keyframes ping-slow {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    75%, 100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  .animate-ping-slow {
+    animation: ping-slow 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* Текст с градиентом */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent;
+  }
+
+  /* Тень для карточек при наведении */
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  /* Утилиты для скрытия скроллбара */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Утилиты для line-clamp */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Стили для React Hot Toast */
+:root {
+  --toastify-color-success: #2E7D32;
+  --toastify-color-error: #C62828;
+  --toastify-color-warning: #FF8F00;
+  --toastify-color-info: #0288D1;
+  --toastify-toast-min-height: 60px;
+  --toastify-toast-border-radius: 12px;
+}
+
+/* Адаптивные стили для модальных окон */
+@media (max-width: 640px) {
+  .modal-content {
+    @apply rounded-t-2xl rounded-b-none;
+  }
+}
+
+/* Стили для печати */
+@media print {
+  .no-print {
+    display: none;
+  }
+  
+  body {
+    @apply bg-white;
+  }
+  
+  .card {
+    @apply shadow-none border;
+  }
+}
+
+/* Стили для карты (если используется Leaflet) */
+.leaflet-container {
+  @apply rounded-xl z-0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply rounded-xl;
+}
+
+.leaflet-popup-content {
+  @apply text-sm;
+}
+
+/* Кастомные стили для выпадающих списков */
+select {
+  @apply appearance-none bg-white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+}
+
+/* Кастомные стили для чекбоксов */
+input[type="checkbox"] {
+  @apply rounded border-gray-300 text-primary focus:ring-primary;
+}
+
+/* Кастомные стили для радио кнопок */
+input[type="radio"] {
+  @apply border-gray-300 text-primary focus:ring-primary;
+}
+
+/* Стили для disabled состояний */
+.disabled-overlay {
+  @apply opacity-50 cursor-not-allowed pointer-events-none;
+}
+
+/* Стили для drag and drop */
+.drag-active {
+  @apply opacity-50 border-2 border-dashed border-primary bg-primary/5;
+}
+
+.drag-over {
+  @apply border-primary bg-primary/10;
+}
+
+/* Стили для уведомлений */
+.notification-enter {
+  @apply transform translate-x-full;
+}
+
+.notification-enter-active {
+  @apply transform translate-x-0 transition-transform duration-300;
+}
+
+.notification-exit {
+  @apply transform translate-x-0;
+}
+
+.notification-exit-active {
+  @apply transform translate-x-full transition-transform duration-300;
+}
+
